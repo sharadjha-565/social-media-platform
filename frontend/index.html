@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus | Social Feed</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <h1>Nexus</h1>
+    <div class="nav-links">
+      <a href="#" id="nav-profile-link"><i class="fas fa-user"></i> Profile</a>
+      <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="glass post-card create-post-card">
+      <form id="create-post-form">
+        <div class="form-group">
+          <textarea class="form-control" id="post-content-input" rows="3" placeholder="What's on your mind?" required></textarea>
+        </div>
+        <div style="text-align: right;">
+          <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Post</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="feed-container">
+      <!-- Posts will be injected here -->
+      <div style="text-align: center; margin-top: 2rem;"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

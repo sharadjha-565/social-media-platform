@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus | Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar glass">
+    <h1><a href="index.html" style="color: inherit; text-decoration: none;">Nexus</a></h1>
+    <div class="nav-links">
+      <a href="index.html"><i class="fas fa-home"></i> Feed</a>
+      <a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="glass profile-header" id="profile-header">
+      <div style="text-align: center; width: 100%;"><i class="fas fa-spinner fa-spin fa-2x"></i></div>
+    </div>
+
+    <h3 style="margin-bottom: 1rem;"><i class="fas fa-stream"></i> Posts</h3>
+    <div id="user-posts-container">
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
