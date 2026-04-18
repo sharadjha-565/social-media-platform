@@ -3,7 +3,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const createPostForm = document.getElementById('create-post-form');
   const profileLink = document.getElementById('nav-profile-link');
 
-  const user = JSON.parse(localStorage.getItem('user'));
+  let user = null;
+  try {
+    const userStr = localStorage.getItem('user');
+    if (userStr && userStr !== 'undefined') {
+      user = JSON.parse(userStr);
+    }
+  } catch (e) {
+    console.error('Error parsing user from localStorage', e);
+    localStorage.clear();
+    window.location.href = 'auth.html';
+    return;
+  }
+
   if (user && profileLink) {
     profileLink.href = `profile.html?id=${user.id}`;
   }
@@ -22,15 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
     posts.forEach(post => {
       const postEl = document.createElement('div');
       postEl.className = 'glass post-card';
-      const isLiked = post.likes.includes(user?.id);
+      const isLiked = (post.likes || []).includes(user?.id);
       
       let commentsHTML = '';
-      post.comments.forEach(comment => {
+      (post.comments || []).forEach(comment => {
         commentsHTML += `
           <div class="comment">
-            <img src="${comment.user.avatar}" class="avatar" alt="Avatar">
+            <img src="${comment.user?.avatar || 'https://via.placeholder.com/50'}" class="avatar" alt="Avatar">
             <div class="comment-content">
-              <a href="profile.html?id=${comment.user._id}" class="comment-author">${comment.user.username}</a>
+              <a href="profile.html?id=${comment.user?._id}" class="comment-author">${comment.user?.username || 'Unknown User'}</a>
               <p>${comment.content}</p>
             </div>
           </div>
@@ -39,13 +51,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       postEl.innerHTML = `
         <div class="post-header">
-          <img src="${post.user.avatar}" class="avatar" alt="Avatar">
+          <img src="${post.user?.avatar || 'https://via.placeholder.com/50'}" class="avatar" alt="Avatar">
           <div>
-            <a href="profile.html?id=${post.user._id}" class="post-author">${post.user.username}</a>
-            <div class="post-date">${new Date(post.createdAt).toLocaleString()}</div>
+            <a href="profile.html?id=${post.user?._id}" class="post-author">${post.user?.username || 'Unknown User'}</a>
+            <div class="post-date">${new Date(post.createdAt || Date.now()).toLocaleString()}</div>
           </div>
         </div>
-        <div class="post-content">${post.content}</div>
+        <div class="post-content">${post.content || ''}</div>
         <div class="post-actions">
           <button class="action-btn ${isLiked ? 'active' : ''}" onclick="toggleLike('${post._id}')">
             <i class="fas fa-heart"></i> <span id="like-count-${post._id}">${post.likes.length}</span>
